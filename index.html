@@ -155,125 +155,13 @@
               </details>
             </p>
 
-            <a href="#install" class="hint-link">How do I use this?</a>
+            <a href="https://support.phosh.mobi/bengalos/install/" class="hint-link">How do I use this?</a>
           </article>
         </div>
 
         <div>
           Infrastructure sponsored by <a alt="hetzner.com" href="https://www.hetzner.com"><img id="hetzner-logo" src="assets/hetzner-logo.svg"/></a>
         </div>
-      </section>
-
-      <section id="install">
-        <h2>Installation</h2>
-
-        <p>
-          Immutable images can be used on different targets. Choose the
-          installation instructions matching the image you downloaded.
-        </p>
-
-        <details class="install-instructions">
-          <summary>
-            Google Pixel 3a (sdm670)
-            <small class="expand-hint"></small>
-          </summary>
-
-          <p>
-            The Google Pixel 3a image requires device-specific installation steps.
-            Please see the
-            <a href="https://salsa.debian.org/BengalOS-team/bengalos-recipes/-/blob/main/docs/devices/sdm670.md">
-              Pixel 3a installation instructions
-            </a>.
-          </p>
-        </details>
-
-        <details class="install-instructions">
-          <summary>
-            Google Pixel 3 (sdm845)
-            <small class="expand-hint"></small>
-          </summary>
-
-          <p>
-            The Google Pixel 3 image requires device-specific installation steps.
-            Please see the
-            <a href="https://salsa.debian.org/BengalOS-team/bengalos-recipes/-/blob/main/docs/devices/sdm845.md">
-              Pixel 3 installation instructions
-            </a>.
-          </p>
-        </details>
-
-        <details class="install-instructions">
-          <summary>
-            OnePlus 6 (sdm845)
-            <small class="expand-hint"></small>
-          </summary>
-
-          <p>
-            The OnePlus 6 image requires device-specific installation steps.
-            Please see the
-            <a href="https://salsa.debian.org/BengalOS-team/bengalos-recipes/-/blob/main/docs/devices/sdm845.md">
-              OnePlus 6 installation instructions
-            </a>.
-          </p>
-        </details>
-
-        <details class="install-instructions">
-          <summary>
-            SHIFT6mq (sdm845)
-            <small class="expand-hint"></small>
-          </summary>
-
-          <p>
-            The SHIFT6mq image requires device-specific installation steps.
-            Please see the
-            <a href="https://salsa.debian.org/BengalOS-team/bengalos-recipes/-/blob/main/docs/devices/sdm845.md">
-              SHIFT6mq installation instructions
-            </a>.
-          </p>
-        </details>
-
-        <details class="install-instructions">
-          <summary>
-            Virtual Machine (amd64 qcow2)
-            <small class="expand-hint"></small>
-          </summary>
-
-          <ol>
-            <li>Install virt-install, libvirt and QEMU:
-          <pre><code>
-sudo apt install virt-install libvirt-daemon-system qemu-system-x86
-          </pre></code>
-            </li>
-            <li>
-              Download the image:
-          <pre><code>
-wget https://bengalos.phosh.mobi/images/roaming/x86-64/qemu/latest.qcow2.xz
-          </pre></code>
-            </li>
-            <li>
-              Unpack the image:
-          <pre><code>
-unxz latest.qcow2.xz
-          </pre></code>
-            </li>
-            <li>
-              Create and boot the virtual machine:
-          <pre><code>
-virt-install --connect qemu:///session --boot uefi,firmware.feature0.name=secure-boot,firmware.feature0.enabled=yes,firmware.feature1.name=enrolled-keys,firmware.feature1.enabled=no --vcpus 4 --memory 4096 --osinfo debiantesting -n bengalos --video qxl --import --disk latest.qcow2  --serial pty
-          </pre></code>
-            </li>
-            <li>
-              The virtual machine should boot with secure boot enabled and greet you with the first-boot assistant.
-            </li>
-            </ol>
-        </details>
-
-        <p>
-          See the
-          <a href="https://salsa.debian.org/BengalOS-team/bengalos-recipes/-/blob/main/README.md">
-            README
-          </a> for more details and how to build images yourself.
-        </p>
       </section>
 
       <section id="contact">
